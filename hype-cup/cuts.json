@@ -1,0 +1,68 @@
+{
+  "V1": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 0.19,
+    "out": 2.02,
+    "speed": 1.0
+  },
+  "V2": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 9.52,
+    "out": 15.6,
+    "speed": 1.06
+  },
+  "A1": {
+    "src": "raw/aditya_hype.mp4",
+    "in": 0.62,
+    "out": 5.0,
+    "speed": 1.06
+  },
+  "A2": {
+    "src": "raw/aditya_hype.mp4",
+    "in": 6.92,
+    "out": 11.64,
+    "speed": 1.06
+  },
+  "V3": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 25.5,
+    "out": 29.66,
+    "speed": 1.0
+  },
+  "A3": {
+    "src": "raw/aditya_hype.mp4",
+    "in": 14.35,
+    "out": 20.82,
+    "speed": 1.06
+  },
+  "A4": {
+    "src": "raw/aditya_hype.mp4",
+    "in": 23.43,
+    "out": 27.4,
+    "speed": 1.0
+  },
+  "V4": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 30.33,
+    "out": 36.28,
+    "speed": 1.06
+  },
+  "V5": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 36.66,
+    "out": 39.08,
+    "speed": 1.0
+  },
+  "A5": {
+    "src": "raw/aditya_hype.mp4",
+    "in": 29.27,
+    "out": 29.76,
+    "speed": 1.0
+  },
+  "V6": {
+    "src": "raw/vinol_fc26.mp4",
+    "in": 45.12,
+    "out": 46.62,
+    "speed": 1.0
+  }
+}

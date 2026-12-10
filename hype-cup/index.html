@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>NXT Cup #1 hype reel</title>
+    <script src="assets/vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Big Shoulders Display"; src: url("assets/fonts/big-shoulders-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; font-display: block; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: block; }
+      :root { --nxt-red: #e1060f; --ink: #0a0a0b; --graphite: #16171a; --white: #f4f5f6; --paper: #f6f6f6; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; -webkit-font-smoothing: antialiased; }
+      .layer { position: absolute; inset: 0; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .scene > .in { position: absolute; inset: 0; overflow: hidden; }
+      .ink { background: var(--ink); }
+      .abs { position: absolute; }
+      .disp { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; text-transform: uppercase; line-height: 0.86; white-space: nowrap; color: var(--white); letter-spacing: -0.01em; }
+      .mono { font-family: "JetBrains Mono", monospace; font-weight: 500; text-transform: uppercase; white-space: nowrap; letter-spacing: 0.12em; }
+      .chrome { background-image: linear-gradient(180deg, #f4f5f6 0%, #e4e7ea 34%, #b9bec4 47%, #7f858d 51%, #c9cdd2 60%, #eef0f2 86%, #f4f5f6 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .red { color: var(--nxt-red); }
+      video.foot { position: absolute; object-fit: cover; }
+      video.clip { position: absolute; }
+
+
+      @font-face { font-family: "Inter"; src: local("Inter Black"), local("Inter-Black"); font-weight: 900; }
+      .rs { font-family: "Inter", sans-serif; font-weight: 900; font-size: 0.78em; letter-spacing: 0; vertical-align: 0.04em; margin-right: 0.04em; }
+      .chrome .rs { -webkit-background-clip: text; background-clip: text; }
+
+      /* event bug */
+      #bug { position: absolute; left: 90px; top: 214px; display: flex; }
+      .bugA { background: var(--nxt-red); color: #fff; font-size: 22px; padding: 8px 12px; }
+      .bugB { background: rgba(10,10,11,0.78); color: var(--white); font-size: 22px; padding: 8px 12px; }
+
+      /* name strap */
+      .namestrap { position: absolute; left: 90px; top: 1480px; }
+      .nsIn { border-left: 8px solid var(--nxt-red); background: rgba(10, 10, 11, 0.82); padding: 10px 22px 12px 18px; }
+      .nsName { font-size: 58px; }
+      .nsSub { font-size: 20px; color: var(--nxt-red); margin-top: 6px; }
+
+      /* scrims */
+      .scrim-b { background: linear-gradient(0deg, rgba(10,10,11,0.96) 0%, rgba(10,10,11,0.88) 25%, rgba(10,10,11,0.55) 40%, rgba(10,10,11,0) 55%); }
+      .scrim-t { background: linear-gradient(180deg, rgba(10,10,11,0.75) 0%, rgba(10,10,11,0) 22%); }
+      .scrim-top { background: linear-gradient(180deg, rgba(10,10,11,0.95) 0%, rgba(10,10,11,0.88) 32%, rgba(10,10,11,0.5) 44%, rgba(10,10,11,0) 54%); }
+      .kicker { left: 90px; font-size: 34px; color: var(--white); }
+
+      /* pip */
+      .pipframe { position: absolute; left: 112px; top: 1072px; width: 316px; height: 549px; background: var(--nxt-red); }
+      .piptag { position: absolute; left: 8px; top: -40px; font-size: 20px; color: #fff; background: var(--nxt-red); padding: 6px 10px; }
+
+      /* FC 26 scene */
+      .plate { position: absolute; inset: 0; transform-origin: 50% 40%; }
+      .plate img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      #s2dim { background: linear-gradient(90deg, rgba(10,10,11,0.2) 0%, rgba(10,10,11,0.55) 40%, rgba(10,10,11,0.9) 70%); }
+      .gslash { position: absolute; left: -200px; top: 700px; width: 1480px; height: 22px; background: var(--nxt-red); rotate: -32deg; }
+      .stat { left: 470px; display: flex; align-items: baseline; gap: 18px; }
+      .stat .sv { font-size: 96px; }
+      .stat .sl { font-size: 28px; color: var(--white); }
+
+      /* date */
+      .datebox { left: 90px; top: 330px; width: 300px; background: var(--white); padding: 18px 0 16px; text-align: center; }
+      .dDay { font-size: 26px; color: var(--ink); }
+      .dNum { font-size: 220px; color: var(--ink); line-height: 0.82; margin-top: 8px; }
+      .dMon { font-size: 90px; margin-top: 4px; }
+      .chip { left: 430px; font-size: 40px; color: var(--white); background: rgba(10,10,11,0.85); border-left: 8px solid var(--nxt-red); padding: 18px 26px; }
+      .chip b { font-weight: 500; }
+      .redchip { background: var(--nxt-red); border-left-color: var(--white); color: #fff; }
+
+      /* prize */
+      #s5glow, #s6glow { background: radial-gradient(60% 40% at 50% 35%, rgba(225,6,15,0.35) 0%, rgba(225,6,15,0) 70%); }
+      .lrow { left: 90px; width: 900px; display: flex; align-items: baseline; gap: 34px; border-bottom: 3px solid rgba(244,245,246,0.18); padding-bottom: 14px; }
+      .lpos { font-size: 40px; color: rgba(244,245,246,0.8); width: 110px; }
+      .lamt { font-size: 130px; }
+      .lrow.first .lamt { font-size: 190px; }
+      .lrow.first .lpos { color: var(--white); background: var(--nxt-red); padding: 6px 10px; width: auto; }
+
+      /* slots */
+      .slots { display: grid; grid-template-columns: repeat(16, 44px); gap: 10px; }
+      .slot { display: block; width: 44px; height: 30px; border: 3px solid var(--white); background: transparent; }
+
+      /* youtube / mic */
+      .ytpill { left: 90px; top: 1180px; display: flex; align-items: center; gap: 16px; background: var(--nxt-red); padding: 16px 26px; }
+      .ytpill span { font-size: 38px; color: #fff; }
+      .play { display: block; width: 0; height: 0; border-left: 30px solid #fff; border-top: 18px solid transparent; border-bottom: 18px solid transparent; }
+      .micstrap { left: 90px; top: 1290px; display: flex; align-items: center; gap: 18px; background: rgba(10,10,11,0.85); border-left: 8px solid var(--nxt-red); padding: 10px 22px; }
+      .msA { font-size: 24px; color: var(--nxt-red); }
+      .msB { font-size: 64px; }
+
+      /* register */
+      .regbox { left: 90px; width: 900px; text-align: center; background: var(--nxt-red); color: #fff; font-size: 150px; line-height: 170px; transform-origin: 0 50%; }
+
+      /* captions */
+      .cap { position: absolute; left: 90px; top: 1430px; width: 900px; height: 104px; display: flex; align-items: flex-end; justify-content: center; overflow: visible; }
+      .capt { display: inline-block; font-size: 66px; line-height: 80px; color: #fff; background: rgba(10, 10, 11, 0.8); padding: 4px 16px 6px; text-align: center; white-space: nowrap; }
+
+      /* split */
+      #seam { position: absolute; inset: 0; }
+      #seamBar { position: absolute; left: 0; top: 948px; width: 1080px; height: 24px; background: var(--nxt-red); }
+      #seamTxt { position: absolute; left: 0; width: 1080px; top: 640px; text-align: center; font-size: 260px; color: #fff; text-shadow: 0 8px 0 rgba(10,10,11,0.85); }
+      #seamGen { position: absolute; left: 0; width: 1080px; top: 1380px; text-align: center; font-size: 130px; text-shadow: 0 6px 0 rgba(10,10,11,0.85); }
+
+      /* end card */
+      #endtxt { position: absolute; left: 0; width: 1080px; top: 1410px; text-align: center; }
+      #et1 { font-size: 72px; color: var(--ink); }
+      #et2 { font-size: 24px; color: var(--nxt-red); margin-top: 18px; }
+      #grain { background-image: url("assets/tex/grain.png"); background-size: 512px 512px; opacity: 0.05; pointer-events: none; }
+
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.2" data-fps="30" data-width="1080" data-height="1920">
+      <div id="bg" class="layer ink"></div>
+      <video id="v-V1" class="clip foot" src="assets/footage/V1.mp4" data-start="0.0" data-duration="1.99" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <div id="pipf-V2" class="clip pipframe" data-start="2.0" data-duration="5.887" data-track-index="4" style="z-index:11"><div class="piptag mono">VINOL</div></div>
+      <video id="v-V2" class="clip foot" src="assets/footage/V2.mp4" data-start="2.0" data-duration="5.887" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:120px;top:1080px;width:300px;height:533px;z-index:12"></video>
+      <video id="v-A1" class="clip foot" src="assets/footage/A1.mp4" data-start="8.0" data-duration="4.283" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="2" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <video id="v-A2" class="clip foot" src="assets/footage/A2.mp4" data-start="12.4" data-duration="4.604" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="2" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <div id="pipf-V3" class="clip pipframe" data-start="17.0" data-duration="4.32" data-track-index="4" style="z-index:11"><div class="piptag mono">VINOL</div></div>
+      <video id="v-V3" class="clip foot" src="assets/footage/V3.mp4" data-start="17.0" data-duration="4.32" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:120px;top:1080px;width:300px;height:533px;z-index:12"></video>
+      <div id="pipf-A3" class="clip pipframe" data-start="21.4" data-duration="6.255" data-track-index="4" style="z-index:11"><div class="piptag mono">ADITYA</div></div>
+      <video id="v-A3" class="clip foot" src="assets/footage/A3.mp4" data-start="21.4" data-duration="6.255" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="2" playsinline style="left:120px;top:1080px;width:300px;height:533px;z-index:12"></video>
+      <video id="v-A4" class="clip foot" src="assets/footage/A4.mp4" data-start="27.8" data-duration="4.13" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="2" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <video id="v-V4" class="clip foot" src="assets/footage/V4.mp4" data-start="32.0" data-duration="5.764" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <video id="v-V5" class="clip foot" src="assets/footage/V5.mp4" data-start="37.8" data-duration="2.58" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:0;top:0;width:1080px;height:1920px;z-index:10"></video>
+      <video id="v-A5" class="clip foot" src="assets/footage/A5.mp4" data-start="40.4" data-duration="0.65" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="2" playsinline style="left:0;top:0;width:1080px;height:960px;object-position:50% 60%;z-index:10"></video>
+      <video id="v-V6" class="clip foot" src="assets/footage/V6.mp4" data-start="41.01" data-duration="1.66" data-media-start="0" data-has-audio="true" data-volume="1" data-track-index="3" playsinline style="left:0;top:960px;width:1080px;height:960px;object-position:50% 32%;z-index:10"></video>
+      <img id="a5hold" class="clip foot" src="assets/footage/A5_hold.jpg" alt="" data-start="41.0" data-duration="1.8" data-track-index="5" style="left:0;top:0;width:1080px;height:960px;object-fit:cover;object-position:50% 60%;z-index:9" />
+      <img id="v6hold" class="clip foot" src="assets/footage/V6_hold.jpg" alt="" data-start="40.4" data-duration="0.71" data-track-index="5" style="left:0;top:960px;width:1080px;height:960px;object-fit:cover;object-position:50% 32%;z-index:9" />
+      <div id="bug" class="clip" data-start="8.0" data-duration="32.4" data-track-index="6" style="z-index:60"><span class="bugA mono">NXT CUP #1</span><span class="bugB mono">SUN 20 DEC · ONLINE</span></div>
+      <div id="name-V1" class="clip namestrap" data-start="0.15" data-duration="1.75" data-track-index="7" style="z-index:31;top:990px"><div class="nsIn" id="nsIn-V1"><div class="nsName disp">VINOL ARUN</div><div class="nsSub mono">NXT ESPORTS</div></div></div>
+      <div id="name-A1" class="clip namestrap" data-start="8.15" data-duration="1.75" data-track-index="7" style="z-index:31;top:1400px"><div class="nsIn" id="nsIn-A1"><div class="nsName disp">ADITYA SONI</div><div class="nsSub mono">NXT ESPORTS</div></div></div>
+      <div id="s1" class="clip" data-start="0.0" data-duration="2.0" data-track-index="8" style="z-index:20"><div class="layer scrim-b"></div><div id="s1a" class="abs disp" style="left:90px;top:1120px;font-size:120px">DELHI,</div><div id="s1b" class="abs disp chrome" style="left:90px;top:1232px;font-size:150px">THE WAIT</div><div id="s1c" class="abs disp red" style="left:90px;top:1362px;font-size:150px">IS OVER.</div></div>
+      <section id="s2" class="clip scene ink" data-start="2.0" data-duration="6.0" data-track-index="1" style="z-index:5"><div class="in"><div class="plate" id="s2p"><img src="assets/games/plates/916/01.jpg" alt="" /></div><div class="layer scrim-t"></div><div class="layer" id="s2dim"></div><div class="gslash" id="s2sl"></div><div id="s2a" class="abs disp chrome" style="left:470px;top:330px;font-size:120px">EA SPORTS</div><div id="s2b" class="abs disp" style="left:466px;top:430px;font-size:300px">FC 26</div><div id="s2r1" class="abs stat" style="top:760px"><span class="sv disp red">1V1</span><span class="sl mono">FORMAT</span></div><div id="s2r2" class="abs stat" style="top:850px"><span class="sv disp">32</span><span class="sl mono">PLAYERS</span></div><div id="s2r3" class="abs stat" style="top:940px"><span class="sv disp chrome">1</span><span class="sl mono">CHAMPION</span></div></div></section>
+      <div id="s3" class="clip" data-start="8.0" data-duration="4.4" data-track-index="8" style="z-index:20"><div class="layer scrim-top"></div><div id="s3a" class="abs mono kicker" style="top:330px">N-X-T PRESENTS</div><div id="s3b" class="abs mono kicker red" style="top:380px">ITS FIRST EVER TOURNAMENT</div><div class="abs" style="left:90px;top:450px;display:flex;align-items:flex-end;gap:26px"><div id="s3c" class="disp chrome" style="font-size:200px">NXT CUP</div><div id="s3d" class="disp red" style="font-size:250px">#1</div></div></div>
+      <div id="s4" class="clip" data-start="12.4" data-duration="4.6" data-track-index="8" style="z-index:20"><div class="layer scrim-top"></div><div id="s4d" class="abs datebox"><div class="mono dDay">SUNDAY</div><div class="disp dNum">20</div><div class="disp dMon red">DEC</div></div><div id="s4c1" class="abs chip mono" style="top:350px">FULLY ONLINE</div><div id="s4c2" class="abs chip mono" style="top:450px">PS5 <b class="red">×</b> PC</div><div id="s4c3" class="abs chip mono redchip" style="top:550px">CROSS-PLAY</div></div>
+      <section id="s5" class="clip scene ink" data-start="17.0" data-duration="4.4" data-track-index="1" style="z-index:5"><div class="in"><div class="layer" id="s5glow"></div><div class="gslash" id="s5sl" style="top:820px"></div><div id="s5a" class="abs mono kicker" style="top:420px;font-size:40px">THE PRIZE POOL</div><div id="s5b" class="abs disp chrome" style="left:0;width:1080px;text-align:center;top:520px;font-size:290px"><span class="rs">₹</span>25,000</div><div id="s5c" class="abs mono kicker red" style="top:800px;left:0;width:1080px;text-align:center">TOP 4 GET PAID</div></div></section>
+      <section id="s6" class="clip scene ink" data-start="21.4" data-duration="6.4" data-track-index="1" style="z-index:5"><div class="in"><div class="layer" id="s6glow"></div><div id="lad0" class="abs lrow first" style="top:300px"><span class="lpos mono">1ST</span><span class="lamt disp chrome"><span class="rs">₹</span>12,000</span></div><div id="lad1" class="abs lrow " style="top:510px"><span class="lpos mono">2ND</span><span class="lamt disp"><span class="rs">₹</span>6,000</span></div><div id="lad2" class="abs lrow " style="top:680px"><span class="lpos mono">3RD</span><span class="lamt disp"><span class="rs">₹</span>4,000</span></div><div id="lad3" class="abs lrow " style="top:850px"><span class="lpos mono">4TH</span><span class="lamt disp"><span class="rs">₹</span>3,000</span></div><div id="s6t" class="abs mono kicker" style="top:1000px">TOTAL ₹25,000 · NXT CUP #1</div></div></section>
+      <div id="s7" class="clip" data-start="27.8" data-duration="4.2" data-track-index="8" style="z-index:20"><div class="layer scrim-top"></div><div id="s7a" class="abs mono kicker" style="top:290px">ENTRY</div><div id="s7b" class="abs disp chrome" style="left:84px;top:335px;font-size:210px"><span class="rs">₹</span>399</div><div id="s7g" class="abs slots" style="left:90px;top:530px"><i class="slot" id="sl0"></i><i class="slot" id="sl1"></i><i class="slot" id="sl2"></i><i class="slot" id="sl3"></i><i class="slot" id="sl4"></i><i class="slot" id="sl5"></i><i class="slot" id="sl6"></i><i class="slot" id="sl7"></i><i class="slot" id="sl8"></i><i class="slot" id="sl9"></i><i class="slot" id="sl10"></i><i class="slot" id="sl11"></i><i class="slot" id="sl12"></i><i class="slot" id="sl13"></i><i class="slot" id="sl14"></i><i class="slot" id="sl15"></i><i class="slot" id="sl16"></i><i class="slot" id="sl17"></i><i class="slot" id="sl18"></i><i class="slot" id="sl19"></i><i class="slot" id="sl20"></i><i class="slot" id="sl21"></i><i class="slot" id="sl22"></i><i class="slot" id="sl23"></i><i class="slot" id="sl24"></i><i class="slot" id="sl25"></i><i class="slot" id="sl26"></i><i class="slot" id="sl27"></i><i class="slot" id="sl28"></i><i class="slot" id="sl29"></i><i class="slot" id="sl30"></i><i class="slot" id="sl31"></i></div><div id="s7c" class="abs disp red" style="left:90px;top:615px;font-size:80px">ONLY 32 SPOTS</div></div>
+      <div id="s8" class="clip" data-start="32.0" data-duration="5.8" data-track-index="8" style="z-index:20"><div class="layer scrim-b"></div><div id="s8a" class="abs disp" style="left:90px;top:1060px;font-size:100px">SEMI-FINAL + FINAL</div><div id="s8b" class="abs ytpill"><i class="play"></i><span class="mono">LIVE ON YOUTUBE</span></div><div id="s8c" class="abs micstrap"><span class="mono msA">ON THE MIC</span><span class="disp msB">VINOL ARUN</span></div><div id="s8d" class="abs disp chrome" style="left:90px;top:1380px;font-size:140px">BRING YOUR BEST.</div></div>
+      <div id="s9" class="clip" data-start="37.8" data-duration="2.6" data-track-index="8" style="z-index:20"><div class="layer scrim-b"></div><div class="gslash" id="s9sl" style="top:1240px"></div><div id="s9a" class="abs disp chrome" style="left:0;width:1080px;text-align:center;top:1060px;font-size:170px">LINK IN BIO</div><div id="s9b" class="abs disp regbox" style="top:1300px">REGISTER NOW</div></div>
+      <div id="seam" class="clip" data-start="40.4" data-duration="2.4" data-track-index="8" style="z-index:32"><div id="seamBar"></div><div id="seamTxt" class="disp">N-X-T.</div><div id="seamGen" class="disp">NEXT GENERATION.</div></div>
+      <video id="v-end" class="clip" src="assets/footage/logo-end.mp4" data-start="42.8" data-duration="2.4" data-media-start="0" muted playsinline data-track-index="4" style="left:0;top:0;width:1080px;height:1920px;z-index:50"></video>
+      <div id="endtxt" class="clip" data-start="43.3" data-duration="1.9" data-track-index="7" style="z-index:51"><div id="et1" class="disp">NXT CUP #1 · SUN 20 DEC</div><div id="et2" class="mono">REGISTER · LINK IN BIO · @NXT._ESPORTS</div></div>
+      <div id="grain" class="clip layer" data-start="0" data-duration="45.2" data-track-index="10" data-layout-ignore style="z-index:90"></div>
+      <audio id="bed" src="assets/music/cup-bed.mp3" data-start="0" data-duration="45.2" data-track-index="20" data-volume="0.22"></audio>
+      <audio id="sfx-i0" src="assets/sfx/impact.mp3" data-start="2.0" data-duration="1.4" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-i1" src="assets/sfx/impact.mp3" data-start="10.774" data-duration="1.4" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-i2" src="assets/sfx/impact.mp3" data-start="19.23" data-duration="1.4" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-i3" src="assets/sfx/impact.mp3" data-start="40.4" data-duration="1.4" data-track-index="21" data-volume="0.4"></audio>
+      <audio id="sfx-w0" src="assets/sfx/whoosh-1.mp3" data-start="7.92" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w1" src="assets/sfx/whoosh-2.mp3" data-start="12.32" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w2" src="assets/sfx/whoosh-1.mp3" data-start="16.92" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w3" src="assets/sfx/whoosh-2.mp3" data-start="21.32" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w4" src="assets/sfx/whoosh-1.mp3" data-start="27.72" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w5" src="assets/sfx/whoosh-2.mp3" data-start="31.92" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-w6" src="assets/sfx/whoosh-1.mp3" data-start="37.72" data-duration="0.5" data-media-start="0.05" data-track-index="22" data-volume="0.25"></audio>
+      <audio id="sfx-end" src="assets/sfx/whoosh-1.mp3" data-start="42.72" data-duration="0.5" data-track-index="22" data-volume="0.32"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#pipf-V2",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"back.out(1.7)"},2.0);
+      tl.fromTo("#pipf-V3",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"back.out(1.7)"},17.0);
+      tl.fromTo("#pipf-A3",{scale:0.8,opacity:0},{scale:1,opacity:1,duration:0.2,ease:"back.out(1.7)"},21.4);
+      tl.fromTo("#bug",{x:-60,opacity:0},{x:0,opacity:1,duration:0.25,ease:"power3.out"},8.0);
+      tl.fromTo("#nsIn-V1",{x:-60,opacity:0},{x:0,opacity:1,duration:0.22,ease:"power3.out"},0.15);
+      tl.to("#nsIn-V1",{x:-40,opacity:0,duration:0.15,ease:"power2.in"},1.7);
+      tl.fromTo("#nsIn-A1",{x:-60,opacity:0},{x:0,opacity:1,duration:0.22,ease:"power3.out"},8.15);
+      tl.to("#nsIn-A1",{x:-40,opacity:0,duration:0.15,ease:"power2.in"},9.7);
+      tl.fromTo("#s1a",{x:-80,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},0.08);
+      tl.fromTo("#s1b",{y:40,opacity:0,scale:1.12},{y:0,opacity:1,scale:1,duration:0.18,ease:'power4.out'},0.83);
+      tl.fromTo("#s1c",{y:40,opacity:0,scale:1.12},{y:0,opacity:1,scale:1,duration:0.18,ease:'power4.out'},1.29);
+      tl.fromTo("#s2p",{scale:1.18},{scale:1.0,duration:6.0,ease:"power2.out"},2.0);
+      tl.fromTo("#s2sl",{x:-1400},{x:1400,duration:0.32,ease:"power2.inOut"},2.0);
+      tl.fromTo("#s2a",{x:90,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},2.075);
+      tl.fromTo("#s2b",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},2.736);
+      tl.fromTo("#s2r1",{x:120,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},3.887);
+      tl.fromTo("#s2r2",{x:120,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},5.094);
+      tl.fromTo("#s2r3",{x:120,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},6.736);
+      tl.fromTo("#s3a",{x:-60,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power3.out'},8.075);
+      tl.fromTo("#s3b",{x:-60,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power3.out'},9.038);
+      tl.fromTo("#s3c",{scale:1.7,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},10.774);
+      tl.fromTo("#s3d",{scale:2.2,opacity:0,rotate:-12},{scale:1,opacity:1,rotate:0,duration:0.16,ease:'power4.out'},11.547);
+      tl.fromTo("#s3c",{x:0},{x:10,duration:0.04,repeat:5,yoyo:true,ease:"none"},11.547);
+      tl.fromTo("#s4d",{scale:1.4,opacity:0},{scale:1,opacity:1,duration:0.18,ease:'power4.out'},12.853);
+      tl.fromTo("#s4c1",{x:120,opacity:0},{x:0,opacity:1,duration:0.16,ease:'power4.out'},14.117);
+      tl.fromTo("#s4c2",{x:120,opacity:0},{x:0,opacity:1,duration:0.16,ease:'power4.out'},14.966);
+      tl.fromTo("#s4c3",{x:120,opacity:0},{x:0,opacity:1,duration:0.16,ease:'power4.out'},16.353);
+      tl.fromTo("#s5glow",{opacity:0},{opacity:1,duration:0.6,ease:"power2.out"},17.0);
+      tl.fromTo("#s5a",{y:20,opacity:0},{y:0,opacity:1,duration:0.2,ease:'power3.out'},17.74);
+      tl.fromTo("#s5b",{scale:2,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},19.23);
+      tl.fromTo("#s5sl",{x:-1400},{x:0,duration:0.25,ease:"power4.out"},19.23);
+      tl.fromTo("#s5b",{x:0},{x:12,duration:0.04,repeat:5,yoyo:true,ease:"none"},19.28);
+      tl.fromTo("#s5c",{y:20,opacity:0},{y:0,opacity:1,duration:0.2,ease:'power3.out'},20.18);
+      tl.fromTo("#lad0",{x:-160,opacity:0},{x:0,opacity:1,duration:0.2,ease:'power4.out'},21.475);
+      tl.fromTo("#lad1",{x:-160,opacity:0},{x:0,opacity:1,duration:0.2,ease:'power4.out'},23.428);
+      tl.fromTo("#lad2",{x:-160,opacity:0},{x:0,opacity:1,duration:0.2,ease:'power4.out'},25.06);
+      tl.fromTo("#lad3",{x:-160,opacity:0},{x:0,opacity:1,duration:0.2,ease:'power4.out'},26.447);
+      tl.fromTo("#s6t",{opacity:0},{opacity:1,duration:0.2},27.089);
+      tl.fromTo("#s7a",{x:-60,opacity:0},{x:0,opacity:1,duration:0.16,ease:'power3.out'},27.88);
+      tl.fromTo("#s7b",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},28.61);
+      tl.fromTo("#s7g .slot",{opacity:0,scale:0.4},{opacity:1,scale:1,duration:0.08,stagger:0.02,ease:"power2.out"},29.91);
+      tl.to("#s7g .slot",{backgroundColor:"#e1060f",duration:0.05,stagger:0.018},30.75);
+      tl.fromTo("#s7c",{scale:1.4,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},30.75);
+      tl.fromTo("#s8a",{x:-80,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},32.075);
+      tl.fromTo("#s8b",{scale:0.6,opacity:0},{scale:1,opacity:1,duration:0.2,ease:'back.out(2)'},33.198);
+      tl.fromTo("#s8c",{x:-80,opacity:0},{x:0,opacity:1,duration:0.18,ease:'power4.out'},35.028);
+      tl.to(["#s8a","#s8b","#s8c"],{opacity:0,y:-30,duration:0.15,ease:"power2.in"},36.444);
+      tl.set("#s8d",{top:1160},0);
+      tl.fromTo("#s8d",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},36.84);
+      tl.fromTo("#s9a",{scale:1.5,opacity:0},{scale:1,opacity:1,duration:0.16,ease:'power4.out'},37.88);
+      tl.fromTo("#s9sl",{x:-1400},{x:0,duration:0.22,ease:"power4.out"},38.72);
+      tl.fromTo("#s9b",{scaleX:0},{scaleX:1,duration:0.2,ease:'power4.out'},38.86);
+      tl.fromTo("#seamBar",{scaleX:0},{scaleX:1,duration:0.2,ease:"power4.out"},40.4);
+      tl.fromTo("#seamTxt",{scale:1.6,opacity:0},{scale:1,opacity:1,duration:0.15,ease:'power4.out'},40.48);
+      tl.fromTo("#seamGen",{y:30,opacity:0},{y:0,opacity:1,duration:0.18,ease:'power3.out'},41.12);
+      tl.fromTo("#et1",{opacity:0,y:16},{opacity:1,y:0,duration:0.25,ease:"power2.out"},43.3);
+      tl.fromTo("#et2",{opacity:0,y:16},{opacity:1,y:0,duration:0.25,ease:"power2.out"},43.5);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
